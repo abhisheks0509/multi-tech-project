@@ -1,0 +1,22 @@
+name: CI Build
+
+on: [push, pull_request]
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Build Python
+        run: docker build -t python-service ./backend-python
+
+      - name: Build Node
+        run: docker build -t node-service ./frontend-node
+
+      - name: Build PHP
+        run: docker build -t php-service ./service-php
+
+      - name: Build Java
+        run: docker build -t java-service ./service-java
+

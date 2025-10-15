@@ -1,0 +1,28 @@
+version: '3'
+services:
+  backend:
+    build: ./backend-python
+    ports:
+      - "5000:5000"
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend-node
+    ports:
+      - "3000:3000"
+
+  php:
+    build: ./service-php
+    ports:
+      - "8080:80"
+
+  java:
+    build: ./service-java
+
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
